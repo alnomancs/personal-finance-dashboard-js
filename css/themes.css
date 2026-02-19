@@ -1,0 +1,261 @@
+/**
+ * Theme Styles
+ * Light and dark mode support with smooth transitions
+ */
+
+/* Light Theme (Default) */
+[data-theme='light'] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f4f6;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  --border-color: #e5e7eb;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark Theme */
+[data-theme='dark'] {
+  --bg-primary: #111827;
+  --bg-secondary: #1f2937;
+  --bg-tertiary: #374151;
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-tertiary: #9ca3af;
+  --border-color: #374151;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+/* Smooth transitions between themes */
+html {
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+body {
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* Elements with theme-aware transitions */
+.app-header,
+.dashboard-section,
+.balance-card,
+.transaction-item,
+.budget-card,
+.modal-content,
+.form-input,
+.btn-secondary,
+.filter-select,
+.filter-input {
+  transition: background-color var(--transition-base),
+              color var(--transition-base),
+              border-color var(--transition-base);
+}
+
+/* Chart styles for dark theme */
+[data-theme='dark'] .chart-canvas {
+  filter: brightness(0.9);
+}
+
+[data-theme='dark'] .empty-state {
+  color: var(--text-secondary);
+}
+
+/* Link colors adjusted for dark theme */
+[data-theme='dark'] a {
+  color: #60a5fa;
+}
+
+[data-theme='dark'] a:hover {
+  color: #93c5fd;
+}
+
+/* Scrollbar colors for dark theme */
+[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: var(--color-gray-600);
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-500);
+}
+
+/* Input placeholder for dark theme */
+[data-theme='dark'] input::placeholder,
+[data-theme='dark'] textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Focus states */
+[data-theme='light'] .form-input:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+[data-theme='dark'] .form-input:focus {
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+/* Button hover states by theme */
+[data-theme='light'] .btn-primary:hover:not(:disabled) {
+  background-color: #2563eb;
+  box-shadow: 0 4px 12px -2px rgba(59, 130, 246, 0.3);
+}
+
+[data-theme='dark'] .btn-primary:hover:not(:disabled) {
+  background-color: #2563eb;
+  box-shadow: 0 4px 12px -2px rgba(96, 165, 250, 0.3);
+}
+
+/* Modal overlay brightness */
+[data-theme='light'] .modal-overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .modal-overlay {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Transition animation for theme toggle */
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    transition: background-color var(--transition-base),
+                color var(--transition-base),
+                border-color var(--transition-base),
+                box-shadow var(--transition-base) !important;
+  }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  :root {
+    --color-gray-200: #d0d0d0;
+    --color-gray-300: #a0a0a0;
+  }
+
+  [data-theme='light'] {
+    --border-color: #999999;
+  }
+
+  [data-theme='dark'] {
+    --border-color: #666666;
+  }
+}
+
+/* Print styles */
+@media print {
+  .app-header,
+  .header-controls,
+  .section-header button,
+  .transaction-actions,
+  .budget-actions,
+  .filters,
+  .modal {
+    display: none !important;
+  }
+
+  .dashboard-main {
+    padding: 0;
+  }
+
+  .dashboard-section {
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+
+  .transaction-item,
+  .budget-card {
+    page-break-inside: avoid;
+  }
+}
+
+/* Accessibility - Focus visible */
+.btn:focus-visible,
+.form-input:focus-visible,
+.filter-select:focus-visible,
+.filter-input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Selection colors */
+[data-theme='light']::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+[data-theme='dark']::selection {
+  background-color: #60a5fa;
+  color: #111827;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-400);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-500);
+}
+
+/* Error container for initialization */
+.error-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.error-content {
+  text-align: center;
+  padding: var(--space-3xl);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--color-danger);
+  max-width: 500px;
+}
+
+.error-content h1 {
+  color: var(--color-danger);
+  margin-bottom: var(--space-lg);
+}
+
+.error-content p {
+  margin-bottom: var(--space-md);
+}
+
+.error-content button {
+  margin-top: var(--space-lg);
+}
